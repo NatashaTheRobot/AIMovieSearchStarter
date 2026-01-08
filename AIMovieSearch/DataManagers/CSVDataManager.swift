@@ -9,12 +9,12 @@ import CorePersistence
 import SwiftData
 import LargeLanguageModels
 
-actor CSVDataManager: ModelActor {
-    let modelContainer: ModelContainer
-    let modelExecutor: any ModelExecutor
+public actor CSVDataManager: ModelActor {
+    public let modelContainer: ModelContainer
+    public let modelExecutor: any ModelExecutor
 
 
-    init(modelContainer: ModelContainer) {
+    public init(modelContainer: ModelContainer) {
         self.modelContainer = modelContainer
         let context = ModelContext(modelContainer)
         self.modelExecutor = DefaultSerialModelExecutor(modelContext: context)
@@ -23,7 +23,7 @@ actor CSVDataManager: ModelActor {
     let decoder = CSVDecoder()
     let csvPath = Bundle.main.path(forResource: "movieData", ofType: "csv")
     
-    func parseCSV() async {
+    public func parseCSV() async {
         do {
             guard let csvPath = csvPath else {
                 return
