@@ -66,15 +66,17 @@ extension MovieItem {
     }
 }
 
-struct MovieItemHelper {
+public struct MovieItemHelper {
     
-    func convertToYear(_ yearString: String) -> Date? {
+    public init() {}
+
+    public func convertToYear(_ yearString: String) -> Date? {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy"
         return dateFormatter.date(from: yearString)
     }
     
-    func convertToMinutes(_ minutesString: String) -> Int? {
+    public func convertToMinutes(_ minutesString: String) -> Int? {
         let minutes = minutesString.replacingOccurrences(of: " min", with: "")
         return Int(minutes)
     }
