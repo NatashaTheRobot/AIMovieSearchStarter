@@ -6,8 +6,8 @@ def preprocess_title(title):
     return re.sub(r'[^\w\s]', '', title).lower()
 
 # Load the datasets
-imdb_df = pd.read_csv('/Users/natashatherobot/Library/CloudStorage/Dropbox/NatashaTheRobot/AI/AIMovieSearch/csvDataProcessing/imdb_top_1000.csv')
-wiki_df = pd.read_csv('/Users/natashatherobot/Library/CloudStorage/Dropbox/NatashaTheRobot/AI/AIMovieSearch/csvDataProcessing/wiki_movie_plots_deduped.csv')
+imdb_df = pd.read_csv('imdb_top_1000.csv')
+wiki_df = pd.read_csv('wiki_movie_plots_deduped.csv')
 
 # Preprocess the titles in both datasets for better matching
 imdb_df['Processed_Title'] = imdb_df['Series_Title'].apply(preprocess_title)
@@ -31,4 +31,4 @@ for index, row in imdb_df.iterrows():
 #imdb_df.drop('Processed_Title', axis=1, inplace=True)
 
 # Save the merged DataFrame to a new CSV file
-imdb_df.to_csv('/Users/natashatherobot/Library/CloudStorage/Dropbox/NatashaTheRobot/AI/AIMovieSearch/csvDataProcessing/imdb_with_wiki_plots.csv', index=False)
+imdb_df.to_csv('imdb_with_wiki_plots.csv', index=False)
