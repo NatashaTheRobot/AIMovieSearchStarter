@@ -2,7 +2,7 @@ import pandas as pd
 import re
 
 # Load the dataset
-file_path = '/Users/natashatherobot/Library/CloudStorage/Dropbox/NatashaTheRobot/AI/AIMovieSearch/csvDataProcessing/imdb_with_wiki_plots.csv'
+file_path = 'imdb_with_wiki_plots.csv'
 df = pd.read_csv(file_path)
 
 # Function to remove sizing information from a poster link
@@ -19,5 +19,5 @@ def process_poster_link(link):
 df['Poster_Link_Large'] = df['Poster_Link'].apply(process_poster_link)
 
 # Save the DataFrame with the new column to a new CSV file
-output_path = '/Users/natashatherobot/Library/CloudStorage/Dropbox/NatashaTheRobot/AI/AIMovieSearch/csvDataProcessing/imdb_with_wiki_plots_large_posters.csv'
+output_path = 'movieData.csv'
 df.to_csv(output_path, index=False)
